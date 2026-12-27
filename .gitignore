@@ -23,3 +23,6 @@ typings/
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+dist
+.nx/cache
+.nx/workspace-data
