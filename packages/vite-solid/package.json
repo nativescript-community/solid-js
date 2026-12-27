@@ -1,0 +1,73 @@
+{
+  "name": "@nativescript-community/vite-solid",
+  "version": "0.1.0",
+  "nx": {
+    "name": "vite-solid"
+  },
+  "description": "Solid for @nativescript/vite",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime/reboot.d.ts",
+      "import": "./dist/runtime/reboot.js",
+      "default": "./dist/runtime/reboot.js"
+    },
+    "./renderer": {
+      "types": "./dist/runtime/renderer.d.ts",
+      "import": "./dist/runtime/renderer.js",
+      "default": "./dist/runtime/renderer.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.lib.json",
+    "typecheck": "tsc -p tsconfig.spec.json --noEmit",
+    "test": "vitest run"
+  },
+  "nativescript": {
+    "vite": {
+      "flavor": "solid",
+      "config": {
+        "import": "solidConfig",
+        "from": "@nativescript-community/vite-solid"
+      }
+    }
+  },
+  "dependencies": {
+    "@rollup/plugin-alias": "^6.0.0",
+    "@solidjs/vite-plugin": "^3.0.1"
+  },
+  "peerDependencies": {
+    "@nativescript-community/solid-js": ">=2.0.0",
+    "@nativescript/vite": ">=8.5.0-next.0",
+    "solid-js": "^2.0.0",
+    "vite": "^8.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nativescript-community/solid-js.git",
+    "directory": "packages/vite-solid"
+  },
+  "bugs": "https://github.com/nativescript-community/solid-js/issues",
+  "homepage": "https://github.com/nativescript-community/solid-js/tree/main/packages/vite-solid#readme",
+  "keywords": [
+    "nativescript",
+    "solid",
+    "vite",
+    "hmr"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
