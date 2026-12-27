@@ -1,36 +1,38 @@
 {
-  "name": "@nativescript-community/solid-js",
-  "version": "2.0.1",
-  "description": "SolidJS to work with NativeScript",
-  "main": "src/index.js",
-  "types": "index.d.ts",
-  "scripts": {},
-  "keywords": [
-    "{N}",
-    "DOM",
-    "DOMiNATIVE",
-    "Solid",
-    "SolidJS",
-    "NativeScript",
-    "native"
-  ],
-  "author": "Yukino Song",
+  "name": "@nativescript-community/solid-js-workspace",
+  "version": "0.0.0",
   "license": "MIT",
-  "repository": "nativescript-community/solid-js",
-  "bugs": "https://github.com/nativescript-community/solid-js/issues",
-  "homepage": "https://github.com/nativescript-community/solid-js",
-  "dependencies": {
-    "@babel/plugin-proposal-class-properties": "^7.18.6",
-    "@babel/plugin-proposal-decorators": "^7.25.9"
+  "private": true,
+  "scripts": {
+    "build": "nx run-many -t build",
+    "test": "nx run-many -t test",
+    "typecheck": "nx run-many -t typecheck",
+    "format": "prettier --write packages/vite-solid",
+    "format:check": "prettier --check packages/vite-solid"
   },
-  "peerDependencies": {
+  "workspaces": [
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@babel/core": "^7.24.4",
     "@babel/preset-typescript": "^7.23.3",
+    "@nativescript/core": "~9.2.0",
+    "@nativescript/vite": "^8.5.0-next.0",
+    "@nx/js": "24.2.1",
     "@solidjs/babel-plugin": "^2.0.0",
     "@solidjs/universal": "^2.0.0",
-    "dominative": "^0.1.2",
-    "solid-js": "^2.0.0"
+    "@solidjs/web": "^2.0.0",
+    "@types/node": "^24.9.1",
+    "dominative": "^0.1.3",
+    "nx": "24.2.1",
+    "prettier": "^3.8.1",
+    "solid-js": "^2.0.0",
+    "typescript": "~5.9.3",
+    "undom-ng": "^1.1.2",
+    "vite": "^8.4.3",
+    "vitest": "^4.1.11"
   },
-  "publishConfig": {
-    "access": "public"
+  "nx": {
+    "includedScripts": []
   }
 }
